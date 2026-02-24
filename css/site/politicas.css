@@ -1,0 +1,22 @@
+.politicas-header {
+    background-color: var(--primary-blue, #154c91);
+    color: white;
+    text-align: center;
+}
+
+.politicas-header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+}
+
+/* Ajustes visuales para el acordeón de FAQ */
+.accordion-button:not(.collapsed) {
+    background-color: #e3f2fd;
+    color: var(--primary-blue, #154c91);
+    font-weight: bold;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(0, 0, 0, .125);
+}

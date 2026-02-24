@@ -1,0 +1,23 @@
+ /* Ajustes específicos para mezclar tu diseño con Bootstrap */
+ .cotizacion-header {
+     background-color: var(--primary-blue, #154c91);
+     color: white;
+     padding: 60px 20px;
+     text-align: center;
+ }
+
+ .cotizacion-header h1 {
+     font-family: 'Montserrat', sans-serif;
+     font-weight: 800;
+ }
+
+ .btn-brand {
+     background-color: var(--accent-red, #d32f2f);
+     color: white;
+     border: none;
+ }
+
+ .btn-brand:hover {
+     background-color: #b71c1c;
+     color: white;
+ }
