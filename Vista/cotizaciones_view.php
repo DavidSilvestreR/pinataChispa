@@ -43,26 +43,27 @@
                         
                         <?php if($tipo_cotizacion == 'personalizada'): ?>
                             <h3 class="fw-bold mb-4" style="color: var(--primary-blue, #154c91);">Formulario de Solicitud</h3>
+                            <p class="text-muted small mb-4">Los campos marcados con * son obligatorios.</p>
                             
-                            <form action="cotizaciones.php?tipo=personalizada" method="POST">
+                            <form action="cotizaciones.php?tipo=personalizada" method="POST" novalidate>
                                 <h5 class="fw-semibold mb-3 border-bottom pb-2">1. Datos de Contacto</h5>
                                 <div class="row g-3 mb-4">
                                     <div class="col-md-6">
                                         <div class="form-floating">
                                             <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu Nombre" required>
-                                            <label for="nombre">Nombre Completo</label>
+                                            <label for="nombre">Nombre Completo *</label>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-floating">
                                             <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Teléfono" required>
-                                            <label for="telefono">Teléfono / WhatsApp</label>
+                                            <label for="telefono">Teléfono / WhatsApp *</label>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="form-floating">
                                             <input type="email" class="form-control" id="email" name="email" placeholder="correo@ejemplo.com" required>
-                                            <label for="email">Correo Electrónico</label>
+                                            <label for="email">Correo Electrónico *</label>
                                         </div>
                                     </div>
                                 </div>
@@ -72,13 +73,13 @@
                                     <div class="col-md-6">
                                         <div class="form-floating">
                                             <input type="text" class="form-control" id="tematica" name="tematica" placeholder="Ej. Spiderman, Boda..." required>
-                                            <label for="tematica">Temática o Personaje</label>
+                                            <label for="tematica">Temática o Personaje *</label>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-floating">
                                             <input type="date" class="form-control" id="fecha" name="fecha" required>
-                                            <label for="fecha">Fecha del Evento</label>
+                                            <label for="fecha">Fecha del Evento *</label>
                                         </div>
                                     </div>
                                     <div class="col-12">
@@ -93,7 +94,7 @@
                                     <div class="col-12">
                                         <div class="form-floating">
                                             <textarea class="form-control" id="detalles" name="detalles" placeholder="Describe tu idea" style="height: 120px" required></textarea>
-                                            <label for="detalles">Describe tu idea, colores, tamaño aproximado...</label>
+                                            <label for="detalles">Describe tu idea, colores, tamaño aproximado... *</label>
                                         </div>
                                     </div>
                                 </div>
@@ -153,5 +154,6 @@
 
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/cotizaciones.js"></script>
 </body>
 </html>

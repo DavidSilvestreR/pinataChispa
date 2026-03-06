@@ -108,6 +108,40 @@ class Producto_bean {
         }
     }
 
+    // --- NUEVOS MÉTODOS PARA EL CATÁLOGO ---
+
+    // Traer SOLO categorías que tengan al menos 1 producto asociado
+    public function get_categorias_activas() {
+        $sql = "SELECT DISTINCT c.id_categoria, c.nombre_categoria 
+                FROM categorias c 
+                INNER JOIN productos p ON c.id_categoria = p.id_categoria 
+                ORDER BY c.nombre_categoria ASC";
+        $consulta = $this->db->query($sql);
+        
+        $categorias = array();
+        while ($fila = $consulta->fetch(PDO::FETCH_ASSOC)) {
+            $categorias[] = $fila;
+        }
+        return $categorias;
+    }
+
+    // Traer productos filtrados por una categoría específica
+    public function get_productos_por_categoria($id_categoria) {
+        $sql = "SELECT p.*, c.nombre_categoria 
+                FROM productos p 
+                JOIN categorias c ON p.id_categoria = c.id_categoria 
+                WHERE p.id_categoria = :id_cat 
+                ORDER BY p.id_producto DESC";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id_cat' => $id_categoria]);
+        
+        $productos = array();
+        while ($fila = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $productos[] = $fila;
+        }
+        return $productos;
+    }
+
     
 }
 ?>

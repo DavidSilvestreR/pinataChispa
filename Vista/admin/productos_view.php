@@ -6,8 +6,12 @@
     <title>Gestión de Productos | Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
+     <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/modal.css">
+
+     
 </head>
 <body class="admin-body">
 
@@ -88,18 +92,18 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-            <form action="productos.php" method="POST">
+            <form action="productos.php" method="POST" novalidate>
                 <input type="hidden" name="accion" id="formAccion" value="crear">
                 <input type="hidden" name="id_producto" id="formId">
 
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label class="form-label">Nombre:</label>
-                                <input type="text" class="form-control" name="nombre" id="inputNombre" required>
+                                <input type="text" class="form-control" name="nombre" id="inputNombre">
                     </div>
                             <div class="col-md-6">
                                 <label class="form-label">Categoría:</label>
-                                <select class="form-select" name="categoria" id="inputCategoria" required>
+                                <select class="form-select" name="categoria" id="inputCategoria">
                             <?php foreach($categorias as $cat): ?>
                                 <option value="<?php echo $cat['id_categoria']; ?>">
                                     <?php echo $cat['nombre_categoria']; ?>
@@ -109,11 +113,11 @@
                     </div>
                             <div class="col-md-6">
                                 <label class="form-label">Precio ($):</label>
-                                <input type="number" class="form-control" step="0.01" name="precio" id="inputPrecio" required>
+                                <input type="number" class="form-control" step="0.01" name="precio" id="inputPrecio">
                     </div>
                             <div class="col-md-6">
                                 <label class="form-label">Stock Inicial:</label>
-                                <input type="number" class="form-control" name="stock" id="inputStock" required>
+                                <input type="number" class="form-control" name="stock" id="inputStock">
                     </div>
                             <div class="col-12">
                                 <label class="form-label">URL de la Imagen:</label>
@@ -169,6 +173,7 @@
             modalBootstrap.show();
         }
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+   <script src="./js/productos.js"></script>
 </body>
 </html>

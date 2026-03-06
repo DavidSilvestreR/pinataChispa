@@ -6,6 +6,8 @@
     <title>Acceso Administrativo | La Piñata de Chispa</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="login-body">
@@ -24,12 +26,12 @@
                 </div>
             <?php endif; ?>
 
-            <form action="login.php" method="POST" class="login-form">
+            <form action="login.php" method="POST" class="login-form" novalidate>
                 <div class="input-group">
                     <label for="usuario">Usuario</label>
                     <div class="input-wrapper">
                         <i class="fa-solid fa-user"></i>
-                        <input type="text" name="usuario" id="usuario" placeholder="Ej. admin_sofia" required autofocus>
+                        <input type="text" name="usuario" id="usuario" placeholder="Ej. admin_sofia" required>
                     </div>
                 </div>
 
@@ -52,5 +54,6 @@
         </div>
     </div>
 
+    <script src="../js/login.js"></script>
 </body>
 </html>
